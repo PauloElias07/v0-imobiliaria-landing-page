@@ -4,16 +4,14 @@ import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import Link from "next/link"
 import Image from "next/image"
+import { Calculator } from "lucide-react"
 
 const navLinks = [
-  { href: "#inicio", label: "Início" },
-  { href: "#sobre", label: "Sobre" },
-  { href: "#regioes", label: "Regiões" },
-  { href: "#imoveis", label: "Imóveis" },
-  { href: "#financiamento", label: "Simulação" },
-  { href: "#beneficios", label: "Benefícios" },
-  { href: "#depoimentos", label: "Depoimentos" },
-  { href: "#contato", label: "Contato" },
+  { href: "#promocoes", label: "Feirão R$ 500" },
+  { href: "#simulador", label: "Simulador" },
+  { href: "#imoveis", label: "Empreendimentos" },
+  { href: "#sobre", label: "Corretor" },
+  { href: "#duvidas", label: "Dúvidas" },
 ]
 
 export function Navbar() {
@@ -21,105 +19,116 @@ export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
-    }
-
-    window.addEventListener("scroll", handleScroll)
-
+    const handleScroll = () => setIsScrolled(window.scrollY > 36)
+    window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
+  const scrollToTop = () => {
+    setIsMobileMenuOpen(false)
+    document.getElementById("inicio")?.scrollIntoView({ behavior: "smooth" })
+  }
+
+  const goToSimulator = (ctaOrigem: string) => {
+    setIsMobileMenuOpen(false)
+    window.dispatchEvent(
+      new CustomEvent("vivaz:start-funnel", {
+        detail: { ctaOrigem, valorEntrada: "entrada-500" },
+      })
+    )
+    document.getElementById("simulador")?.scrollIntoView({ behavior: "smooth" })
+  }
+
   return (
-    <motion.header
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
+    <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-card/95 backdrop-blur-md shadow-lg"
-          : "bg-card/70 backdrop-blur-sm"
+          ? "bg-card/95 backdrop-blur-md shadow-md border-b border-border/60"
+          : "bg-card/90 backdrop-blur-md border-b border-border/40"
       }`}
     >
-      <nav className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          {/* LOGO */}
-          <button
-  onClick={() => {
-    const section = document.getElementById("inicio")
-
-    if (section) {
-      section.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      })
-    }
-  }}
-  className="flex items-center gap-3"
->
-  <div className="relative w-11 h-11 shrink-0">
-    <Image
-      src="/images/logo.png"
-      alt="Logo Porta Certa"
-      fill
-      className="object-contain"
-      priority
-    />
-  </div>
-
-  <span className="text-xl md:text-2xl font-serif font-bold leading-tight">
-    <span className="text-primary">Porta </span>
-
-    <span className="text-accent">Certa</span>
-
-    <span className="text-primary"> Consultoria</span>
-  </span>
-</button>
-
-          {/* DESKTOP NAVIGATION */}
-          <div className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-sm font-medium text-foreground/80 hover:text-accent transition-colors duration-200"
-              >
-                {link.label}
-              </Link>
-            ))}
-
-            <Link
-              href="https://wa.me/5511988649386"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-accent text-accent-foreground px-6 py-2.5 rounded-lg font-medium hover:bg-accent/90 transition-colors duration-200"
-            >
-              Falar no WhatsApp
-            </Link>
+      <nav className="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-18 flex items-center justify-between gap-2 sm:gap-4">
+        {/* LOGO */}
+        <button
+          onClick={scrollToTop}
+          className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink cursor-pointer text-left"
+        >
+          <div className="relative w-8 h-8 sm:w-10 sm:h-10 shrink-0">
+            <Image
+              src="/images/logo.png"
+              alt="Logo Porta Certa Consultoria"
+              fill
+              className="object-contain"
+              priority
+            />
           </div>
+          <div className="leading-none min-w-0">
+            <span className="block text-base sm:text-xl font-serif font-bold whitespace-nowrap">
+              <span className="text-primary">Porta </span>
+              <span className="text-accent">Certa</span>
+            </span>
+            <span className="block text-[9px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-muted-foreground font-semibold mt-0.5 whitespace-nowrap">
+              Consultoria • Vivaz SP
+            </span>
+          </div>
+        </button>
 
-          {/* MOBILE MENU BUTTON */}
+        {/* DESKTOP NAVIGATION */}
+        <div className="hidden lg:flex items-center gap-6">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`text-sm font-medium transition-colors whitespace-nowrap ${
+                link.href === "#promocoes"
+                  ? "text-accent font-semibold hover:text-accent/80"
+                  : "text-foreground/80 hover:text-accent"
+              }`}
+            >
+              {link.label}
+            </Link>
+          ))}
+
+          <button
+            type="button"
+            onClick={() => goToSimulator("Topo Desktop — Simular Entrada R$ 500")}
+            className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-accent/90 transition-all shadow-sm hover:shadow-md whitespace-nowrap cursor-pointer"
+          >
+            <Calculator className="w-4 h-4" />
+            Simular Entrada R$ 500
+          </button>
+        </div>
+
+        {/* MOBILE CTA + MENU BUTTON */}
+        <div className="flex lg:hidden items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => goToSimulator("Topo Mobile — Simular R$ 500")}
+            className="inline-flex items-center gap-1 bg-accent text-accent-foreground px-3 py-2 rounded-lg text-xs font-bold shadow-sm whitespace-nowrap cursor-pointer"
+          >
+            <Calculator className="w-3.5 h-3.5" />
+            Simular R$ 500
+          </button>
+
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2"
-            aria-label="Toggle menu"
+            className="p-2 rounded-lg hover:bg-muted transition-colors"
+            aria-label="Abrir menu"
           >
-            <div className="w-6 h-5 relative flex flex-col justify-between">
+            <div className="w-6 h-4 relative flex flex-col justify-between">
               <span
                 className={`w-full h-0.5 bg-foreground transition-all duration-300 ${
-                  isMobileMenuOpen ? "rotate-45 translate-y-2" : ""
+                  isMobileMenuOpen ? "rotate-45 translate-y-[7px]" : ""
                 }`}
               />
-
               <span
                 className={`w-full h-0.5 bg-foreground transition-all duration-300 ${
                   isMobileMenuOpen ? "opacity-0" : ""
                 }`}
               />
-
               <span
                 className={`w-full h-0.5 bg-foreground transition-all duration-300 ${
-                  isMobileMenuOpen ? "-rotate-45 -translate-y-2" : ""
+                  isMobileMenuOpen ? "-rotate-45 -translate-y-[7px]" : ""
                 }`}
               />
             </div>
@@ -134,32 +143,32 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-card/95 backdrop-blur-md border-t border-border"
+            className="lg:hidden bg-card border-t border-border overflow-hidden"
           >
-            <div className="container mx-auto px-6 py-4 flex flex-col gap-4">
+            <div className="max-w-7xl mx-auto px-5 py-4 flex flex-col gap-2">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-foreground/80 hover:text-accent transition-colors py-2"
+                  className="text-foreground/85 hover:text-accent font-medium py-2.5 border-b border-border/50 last:border-none"
                 >
                   {link.label}
                 </Link>
               ))}
 
-              <Link
-                href="https://wa.me/5511988649386"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-accent text-accent-foreground px-6 py-3 rounded-lg font-medium text-center hover:bg-accent/90 transition-colors"
+              <button
+                type="button"
+                onClick={() => goToSimulator("Menu Mobile — Simulação Gratuita")}
+                className="mt-2 inline-flex items-center justify-center gap-2 bg-accent text-accent-foreground px-5 py-3 rounded-xl font-semibold text-center cursor-pointer"
               >
-                Falar no WhatsApp
-              </Link>
+                <Calculator className="w-4 h-4" />
+                Simular Entrada de R$ 500
+              </button>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   )
 }

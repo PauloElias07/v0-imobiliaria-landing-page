@@ -1,28 +1,39 @@
 "use client"
 
-import { motion } from "framer-motion"
 import { useState } from "react"
+import Link from "next/link"
+import { ArrowRight, ChevronDown } from "lucide-react"
 
 const faqs = [
   {
-    question: "Como funciona o processo de compra de um apartamento?",
-    answer: "O processo começa com a definição do seu perfil e necessidades. Depois, apresento opções que se encaixam no seu orçamento e preferências. Após encontrar o imóvel ideal, auxiliamos em toda negociação, análise documental e fechamento do contrato.",
+    question: "Como funciona a entrada facilitada a partir de R$ 500?",
+    answer:
+      "Em unidades selecionadas da Vivaz pelo Minha Casa Minha Vida, você pode iniciar sua compra com ato/entrada facilitada a partir de R$ 500, somando o saldo do FGTS, subsídio do governo e o parcelamento do saldo restante direto com a construtora durante a obra (sujeito à análise de crédito Caixa).",
   },
   {
-    question: "Quanto preciso ter de entrada para financiar um apartamento?",
-    answer: "Geralmente, os bancos financiam até 80% do valor do imóvel, exigindo uma entrada mínima de 20%. Porém, existem programas específicos como o Minha Casa Minha Vida que podem exigir entradas menores. Analiso seu caso individualmente para encontrar a melhor opção.",
+    question: "Quais são as promoções de fim de ano (Feirão Ano Novo, Casa Nova)?",
+    answer:
+      "No Feirão Vivaz — Ano Novo, Casa Nova, há descontos de até R$ 80 mil em unidades selecionadas, opções a partir de R$ 199.900* (como Ermelino Matarazzo 2 e Santo Amaro), 2 dormitórios em oferta no Alto do Pari e Barra Funda, pré-cadastro da 2ª fase do Vivaz Origens da Mooca e unidades prontas para morar na Zona Norte.",
   },
   {
-    question: "Qual é o prazo médio para conseguir um financiamento?",
-    answer: "O prazo varia conforme o banco e a documentação do cliente. Em média, a aprovação do crédito leva de 15 a 30 dias. Com toda documentação em ordem, o processo completo pode levar de 45 a 60 dias até a assinatura do contrato.",
+    question: "Qual renda preciso ter para comprar um Vivaz pelo Minha Casa Minha Vida?",
+    answer:
+      "Os empreendimentos Vivaz atendem diversas faixas de renda (HIS-1, HIS-2, HMP e R2V), com opções a partir de renda familiar de R$ 2.550 até acima de R$ 8.600. Você também pode compor renda com cônjuge, namorado(a) ou familiar para facilitar a aprovação na Caixa.",
   },
   {
-    question: "Você trabalha apenas com apartamentos novos ou usados também?",
-    answer: "Trabalho com ambos! Tenho apartamentos novos (lançamentos) e usados em excelente estado. Cada tipo tem suas vantagens: novos oferecem personalização e garantias, enquanto usados podem ter melhor localização e preço.",
+    question: "Sou autônomo ou MEI — consigo financiar pela Caixa?",
+    answer:
+      "Sim! Autônomos e MEIs podem financiar normalmente utilizando declaração de Imposto de Renda, extratos bancários e movimentação comprovada. Na consultoria, eu te oriento sobre a melhor forma de comprovar sua renda sem letras miúdas.",
   },
   {
-    question: "Quais documentos são necessários para comprar um imóvel?",
-    answer: "Os principais documentos são: RG, CPF, comprovante de renda, declaração de IR, certidão de casamento (se aplicável), comprovante de endereço e extrato bancário. Para financiamento, podem ser solicitados documentos adicionais pelo banco.",
+    question: "Posso usar meu FGTS na compra de um apartamento Vivaz?",
+    answer:
+      "Sim. Quem tem pelo menos 3 anos de trabalho sob regime de FGTS (somando empresas diferentes), não possui outro imóvel residencial na região metropolitana e atende às regras da Caixa pode usar o saldo do FGTS diretamente na entrada.",
+  },
+  {
+    question: "Posso visitar a loja presencialmente e fazer a simulação gratuita?",
+    answer:
+      "Com certeza! A simulação pelo site ou WhatsApp é 100% gratuita e sem compromisso. Se preferir atendimento presencial, podemos agendar sua visita na Loja Vivaz Origens da Mooca (Rua da Mooca, 1921 — com estacionamento grátis) para você conhecer os projetos de perto.",
   },
 ]
 
@@ -30,83 +41,62 @@ export function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section className="py-24 bg-background">
-      <div className="container mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
+    <section id="duvidas" className="py-20 bg-background scroll-mt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="inline-block text-gold-outline font-medium mb-4 tracking-wider uppercase text-sm">
-              FAQ
+          <div className="lg:col-span-5">
+            <span className="inline-block text-accent font-bold mb-3 tracking-widest uppercase text-xs">
+              Dúvidas Frequentes • MCMV
             </span>
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-6 text-balance">
-              Perguntas frequentes sobre compra de imóveis
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">
+              Tire suas dúvidas sobre o Minha Casa Minha Vida e a Vivaz
             </h2>
-            <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
-              Tire suas dúvidas sobre o processo de compra de apartamentos em São Paulo. 
-              Se não encontrar sua resposta aqui, entre em contato diretamente comigo.
+            <p className="text-muted-foreground text-base sm:text-lg mb-6 leading-relaxed">
+              Reunimos as perguntas mais comuns de quem está comprando o primeiro apartamento em São
+              Paulo. Quer saber exatamente como fica para o seu caso?
             </p>
-            <a
-              href="https://wa.me/5511988649386?text=Olá! Tenho uma dúvida sobre compra de imóveis."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-gold-outline font-semibold hover:underline"
+            <Link
+              href="#simulador"
+              className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3.5 rounded-xl font-semibold text-sm hover:bg-primary/90 transition-colors"
             >
-              Ainda tem dúvidas? Fale comigo
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </a>
-          </motion.div>
+              Fazer minha simulação agora
+              <ArrowRight className="w-4 h-4 text-amber-300" />
+            </Link>
+          </div>
 
-          {/* FAQ Items */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="space-y-4"
-          >
-            {faqs.map((faq, index) => (
-              <div
-                key={index}
-                className="border border-border rounded-xl overflow-hidden"
-              >
-                <button
-                  onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                  className="w-full flex items-center justify-between p-5 text-left bg-card hover:bg-muted/50 transition-colors"
+          {/* Accordion */}
+          <div className="lg:col-span-7 space-y-3">
+            {faqs.map((faq, index) => {
+              const isOpen = openIndex === index
+              return (
+                <div
+                  key={faq.question}
+                  className="border border-border rounded-2xl overflow-hidden bg-card shadow-xs"
                 >
-                  <span className="font-semibold text-foreground pr-4">{faq.question}</span>
-                  <motion.span
-                    animate={{ rotate: openIndex === index ? 180 : 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="flex-shrink-0"
+                  <button
+                    type="button"
+                    onClick={() => setOpenIndex(isOpen ? null : index)}
+                    className="w-full flex items-center justify-between gap-4 p-5 text-left hover:bg-muted/40 transition-colors cursor-pointer"
                   >
-                    <svg className="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </motion.span>
-                </button>
-                <motion.div
-                  initial={false}
-                  animate={{
-                    height: openIndex === index ? "auto" : 0,
-                    opacity: openIndex === index ? 1 : 0,
-                  }}
-                  transition={{ duration: 0.3, ease: "easeInOut" }}
-                  className="overflow-hidden"
-                >
-                  <div className="p-5 pt-0 text-muted-foreground leading-relaxed">
-                    {faq.answer}
-                  </div>
-                </motion.div>
-              </div>
-            ))}
-          </motion.div>
+                    <span className="font-semibold text-sm sm:text-base text-foreground">
+                      {faq.question}
+                    </span>
+                    <ChevronDown
+                      className={`w-5 h-5 text-accent shrink-0 transition-transform duration-200 ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-5 text-sm text-muted-foreground leading-relaxed border-t border-border/50 pt-3.5">
+                      {faq.answer}
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
         </div>
       </div>
     </section>
