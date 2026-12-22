@@ -1,130 +1,101 @@
 "use client"
 
-import { motion } from "framer-motion"
 import Image from "next/image"
-
-const neighborhoods = [
-  {
-    name: "Saúde",
-    image: "/images/neighborhood-saude.png",
-    description: "Bairro tradicional com excelente infraestrutura e fácil acesso ao metrô.",
-    highlights: ["Metrô Saúde", "Hospitais renomados", "Comércio variado"],
-  },
-  {
-    name: "Praça da Árvore",
-    image: "/images/neighborhood-praca-arvore.png",
-    description: "Região residencial tranquila com ótimas opções de lazer e gastronomia.",
-    highlights: ["Metrô Praça da Árvore", "Áreas verdes", "Restaurantes"],
-  },
-  {
-    name: "Vila Mariana",
-    image: "/images/neighborhood-vila-mariana.png",
-    description: "Um dos bairros mais desejados de São Paulo, com alto padrão de vida.",
-    highlights: ["MASP próximo", "Parque Ibirapuera", "Vida cultural"],
-  },
-  {
-    name: "Moema",
-    image: "/images/neighborhood-moema.png",
-    description: "Excelente custo-benefício com infraestrutura completa de transporte.",
-    highlights: ["Parque Ibirapuera", "Metrô Moema", "Em valorização"],
-  },    
-  {
-    name: "Mirandópolis",
-    image: "/images/neighborhood-mirandopolis.png",
-    description: "Bairro residencial de classe média alta com ruas arborizadas.",
-    highlights: ["Tranquilidade", "Segurança", "Qualidade de vida"],
-  },
-  {
-  name: "Vila Clementino",
-  image: "/images/neighborhood-vila_clementino.png",
-  description: "Bairro valorizado da Zona Sul com excelente infraestrutura, mobilidade e qualidade de vida.",
-  highlights: ["Localização estratégica", "Infraestrutura completa", "Mobilidade urbana"],
-},
-]
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0 },
-}
+import { ArrowRight, MapPin } from "lucide-react"
+import { SP_REGIONS, RegionId } from "@/lib/vivaz-data"
+import { trackMetaCustomEvent } from "@/lib/meta-pixel"
 
 export function RegionsSection() {
-  return (
-    <section id="regioes" className="py-24 bg-background">
-      <div className="container mx-auto px-6">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <span className="inline-block text-gold-outline font-medium mb-4 tracking-wider uppercase text-sm">
-            Regiões Atendidas
-          </span>
-          <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4 text-balance">
-            Conheça os melhores bairros da zona sul
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Atuo nas regiões mais valorizadas de São Paulo, oferecendo imóveis com 
-            excelente localização e infraestrutura.
-          </p>
-        </motion.div>
+  const handleSelectRegion = (regionId: RegionId, propertyName: string) => {
+    trackMetaCustomEvent("RegionCardClick", { region: regionId, property: propertyName })
+    window.dispatchEvent(
+      new CustomEvent("vivaz:filter-region", { detail: { regionId } })
+    )
+    document.getElementById("imoveis")?.scrollIntoView({ behavior: "smooth" })
+  }
 
-        {/* Neighborhoods Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
-          {neighborhoods.map((neighborhood) => (
-            <motion.div
-              key={neighborhood.name}
-              variants={itemVariants}
-              className="group relative bg-card rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300"
+  return (
+    <section id="regioes" className="py-20 bg-background">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <span className="inline-block text-accent font-bold mb-3 tracking-widest uppercase text-xs">
+            São Paulo de Ponta a Ponta
+          </span>
+          <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-3">
+            Empreendimentos Vivaz nas 4 Regiões de SP
+          </h2>
+          <p className="text-muted-foreground text-base sm:text-lg">
+            Clique na região que faz mais sentido para sua rotina e veja plantas, valores e
+            condições pelo Minha Casa Minha Vida.
+          </p>
+        </div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {SP_REGIONS.map((region) => (
+            <button
+              key={region.id}
+              onClick={() => handleSelectRegion(region.id, region.propertyName)}
+              className="group relative bg-card rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-border/70 transition-all duration-300 text-left flex flex-col cursor-pointer"
             >
-              <div className="aspect-[4/3] relative overflow-hidden">
+              <div className="aspect-[4/3] relative overflow-hidden w-full">
                 <Image
-                  src={neighborhood.image}
-                  alt={neighborhood.name}
+                  src={region.image}
+                  alt={`${region.propertyName} - ${region.label}`}
                   fill
-                  className="object-cover group-hover:scale-110 transition-transform duration-500"
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <h3 className="text-2xl font-serif font-bold text-white mb-2">
-                    {neighborhood.name}
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/35 to-transparent" />
+
+                <div className="absolute top-3 left-3">
+                  <span className="inline-flex items-center gap-1 bg-accent text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                    <MapPin className="w-3 h-3" />
+                    {region.label}
+                  </span>
+                </div>
+
+                <div className="absolute bottom-3 left-3 right-3 text-white">
+                  <p className="text-xs text-white/80 font-medium">{region.neighborhood}</p>
+                  <h3 className="text-lg font-serif font-bold leading-snug">
+                    {region.propertyName}
                   </h3>
-                  <p className="text-white/80 text-sm mb-3">
-                    {neighborhood.description}
+                </div>
+              </div>
+
+              <div className="p-4 flex flex-col flex-1 justify-between">
+                <div>
+                  <p className="text-xs sm:text-sm text-muted-foreground mb-3 leading-relaxed">
+                    {region.tagline}
                   </p>
-                  <div className="flex flex-wrap gap-2">
-                    {neighborhood.highlights.map((highlight) => (
+                  <div className="flex flex-wrap gap-1.5 mb-4">
+                    {region.highlights.map((h) => (
                       <span
-                        key={highlight}
-                        className="text-xs bg-white/20 text-white px-3 py-1 rounded-full backdrop-blur-sm"
+                        key={h}
+                        className="text-[11px] font-medium bg-secondary text-secondary-foreground px-2.5 py-1 rounded-full"
                       >
-                        {highlight}
+                        {h}
                       </span>
                     ))}
                   </div>
                 </div>
+
+                <div className="pt-3 border-t border-border/70 flex items-center justify-between">
+                  <div>
+                    <span className="block text-[10px] uppercase tracking-wider text-muted-foreground">
+                      A partir de
+                    </span>
+                    <span className="text-base font-extrabold text-primary">
+                      {region.startingPriceFormatted}
+                    </span>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-accent group-hover:translate-x-0.5 transition-transform">
+                    Ver detalhes
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
               </div>
-            </motion.div>
+            </button>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   )
