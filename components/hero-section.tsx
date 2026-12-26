@@ -12,7 +12,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react"
-import { trackMetaCustomEvent, trackMetaEvent } from "@/lib/meta-pixel"
+import { trackMetaCustomEvent } from "@/lib/meta-pixel"
 
 const HERO_RENDA_OPTIONS = [
   {
@@ -52,11 +52,6 @@ export function HeroSection() {
   }
 
   const handleQuickIncomeSelect = (rendaValue: string, rendaLabel: string) => {
-    trackMetaEvent("InitiateCheckout", {
-      content_name: "Hero Quick Start",
-      cta_origem: "Hero — Teste Rápido de Renda",
-      renda: rendaValue,
-    })
     trackMetaCustomEvent("HeroQuickIncomeClick", {
       renda: rendaValue,
       renda_label: rendaLabel,

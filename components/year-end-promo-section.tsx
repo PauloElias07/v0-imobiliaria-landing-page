@@ -15,7 +15,7 @@ import {
   YEAR_END_PROMO_OFFERS,
   YearEndPromoOffer,
 } from "@/lib/vivaz-data"
-import { trackMetaCustomEvent, trackMetaEvent } from "@/lib/meta-pixel"
+import { trackMetaCustomEvent } from "@/lib/meta-pixel"
 
 export function YearEndPromoSection() {
   const sendToSimulator = (params: {
@@ -24,10 +24,6 @@ export function YearEndPromoSection() {
     regionLabel?: string
     valorEntrada?: string
   }) => {
-    trackMetaEvent("InitiateCheckout", {
-      content_name: params.propertyName || params.ctaOrigem,
-      cta_origem: params.ctaOrigem,
-    })
     trackMetaCustomEvent("PromoFunnelClick", {
       cta_origem: params.ctaOrigem,
       offer_title: params.propertyName || "Banner Feirão",

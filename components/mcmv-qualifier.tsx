@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import { AnimatePresence, motion } from "framer-motion"
 import {
@@ -138,7 +138,17 @@ interface StartFunnelDetail {
 
 export function McmvQualifier() {
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1)
-  const [hasStartedQuiz, setHasStartedQuiz] = useState(false)
+  const hasTrackedInitiateRef = useRef(false)
+
+  const trackInitiateOnce = (params: {
+    content_name: string
+    content_category: string
+    cta_origem: string
+  }) => {
+    if (hasTrackedInitiateRef.current) return
+    hasTrackedInitiateRef.current = true
+    trackMetaEvent("InitiateCheckout", params)
+  }
 
   const [ctaOrigem, setCtaOrigem] = useState("Simulador Direto")
   const [empreendimento, setEmpreendimento] = useState("")
@@ -210,14 +220,11 @@ export function McmvQualifier() {
         setRendaFamiliar(detail.rendaFamiliar)
       }
 
-      if (!hasStartedQuiz) {
-        setHasStartedQuiz(true)
-        trackMetaEvent("InitiateCheckout", {
-          content_name: detail.propertyName || detail.ctaOrigem || "Simulador MCMV",
-          content_category: detail.regionLabel || "São Paulo",
-          cta_origem: detail.ctaOrigem || "Simulador Direto",
-        })
-      }
+      trackInitiateOnce({
+        content_name: detail.propertyName || detail.ctaOrigem || "Simulador MCMV",
+        content_category: detail.regionLabel || "São Paulo",
+        cta_origem: detail.ctaOrigem || "Simulador Direto",
+      })
 
       // Salta direto para o próximo passo que ainda falta responder (menos atrito!)
       if (nextEmpreendimento && nextRenda) {
@@ -235,7 +242,7 @@ export function McmvQualifier() {
       window.removeEventListener("vivaz:start-funnel", handleFunnelEvent)
       window.removeEventListener("vivaz:select-property", handleFunnelEvent)
     }
-  }, [empreendimento, rendaFamiliar, hasStartedQuiz])
+  }, [empreendimento, rendaFamiliar])
 
   const livePreview = useMemo(() => {
     if (!rendaFamiliar) return null
@@ -263,14 +270,11 @@ export function McmvQualifier() {
   const selectPropertyStep = (name: string, reg: string) => {
     setEmpreendimento(name)
     setRegiao(reg)
-    if (!hasStartedQuiz) {
-      setHasStartedQuiz(true)
-      trackMetaEvent("InitiateCheckout", {
-        content_name: name,
-        content_category: reg,
-        cta_origem: ctaOrigem,
-      })
-    }
+    trackInitiateOnce({
+      content_name: name,
+      content_category: reg,
+      cta_origem: ctaOrigem,
+    })
     // Se a renda já veio pré-selecionada do Teste Rápido do Hero, pula direto para a etapa 3!
     if (rendaFamiliar) {
       setStep(3)
