@@ -3,11 +3,13 @@
 import Link from "next/link"
 import { MapPin, Phone } from "lucide-react"
 import {
+  COMPANY_ADDRESS,
+  COMPANY_CNPJ,
+  COMPANY_LEGAL_NAME,
+  CRECI_DISPLAY,
   FACEBOOK_URL,
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
-  STORE_ADDRESS,
-  STORE_NAME,
   WHATSAPP_DISPLAY,
   buildWhatsAppUrl,
 } from "@/lib/vivaz-data"
@@ -90,9 +92,7 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
-                <span>
-                  {STORE_NAME} • {STORE_ADDRESS}
-                </span>
+                <span>{COMPANY_ADDRESS}</span>
               </li>
             </ul>
           </div>
@@ -131,18 +131,35 @@ export function Footer() {
                   Dúvidas Frequentes
                 </Link>
               </li>
+              <li>
+                <Link href="/privacidade" className="hover:text-amber-300 transition-colors">
+                  Política de Privacidade
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
 
         {/* Bottom (espaço à direita evita colisão com botão flutuante) */}
-        <div className="border-t border-white/10 mt-12 pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 sm:pr-44">
-          <p className="text-primary-foreground/60 text-xs sm:text-sm text-center sm:text-left">
-            © 2026 Porta Certa Consultoria Imobiliária LTDA. Todos os direitos reservados.
-          </p>
-          <p className="text-primary-foreground/60 text-xs sm:text-sm font-medium">
-            CRECI: 289501-F
-          </p>
+        <div className="border-t border-white/10 mt-12 pt-7 flex flex-col lg:flex-row items-center justify-between gap-3 lg:pr-44">
+          <div className="text-primary-foreground/65 text-xs text-center lg:text-left space-y-1">
+            <p>
+              © 2026 {COMPANY_LEGAL_NAME} • CNPJ: {COMPANY_CNPJ}
+            </p>
+            <p className="text-primary-foreground/55">
+              {COMPANY_ADDRESS} • Intermediação de imóveis Vivaz Residencial ({CRECI_DISPLAY}).
+            </p>
+          </div>
+          <div className="flex items-center gap-4 text-xs sm:text-sm text-primary-foreground/65 font-medium shrink-0">
+            <Link
+              href="/privacidade"
+              className="hover:text-amber-300 underline underline-offset-2 transition-colors"
+            >
+              Política de Privacidade
+            </Link>
+            <span>•</span>
+            <span>{CRECI_DISPLAY}</span>
+          </div>
         </div>
       </div>
     </footer>

@@ -31,9 +31,9 @@ const faqs = [
       "Sim. Quem tem pelo menos 3 anos de trabalho sob regime de FGTS (somando empresas diferentes), não possui outro imóvel residencial na região metropolitana e atende às regras da Caixa pode usar o saldo do FGTS diretamente na entrada.",
   },
   {
-    question: "Posso visitar a loja presencialmente e fazer a simulação gratuita?",
+    question: "Posso agendar visita ao decorado e fazer a simulação gratuita?",
     answer:
-      "Com certeza! A simulação pelo site ou WhatsApp é 100% gratuita e sem compromisso. Se preferir atendimento presencial, podemos agendar sua visita na Loja Vivaz Origens da Mooca (Rua da Mooca, 1921 — com estacionamento grátis) para você conhecer os projetos de perto.",
+      "Com certeza! A simulação pelo site é 100% gratuita e sem compromisso. Depois de verificarmos seu enquadramento na Caixa, agendamos sua visita presencial ao decorado do empreendimento Vivaz que melhor se encaixa no seu perfil.",
   },
 ]
 

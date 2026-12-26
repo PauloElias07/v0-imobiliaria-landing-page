@@ -44,6 +44,10 @@ export interface RegionInfo {
   image: string
 }
 
+export const COMPANY_LEGAL_NAME = "PORTA CERTA CONSULTORIA IMOBILIÁRIA LTDA - ME"
+export const COMPANY_CNPJ = "62.194.461/0001-08"
+export const COMPANY_ADDRESS = "Rua Fosca, 50 — São Paulo – SP"
+export const CRECI_DISPLAY = "CRECI 289501-F"
 export const WHATSAPP_NUMBER = "5511988649386"
 export const WHATSAPP_DISPLAY = "(11) 98864-9386"
 export const INSTAGRAM_HANDLE = "@robertoelias_corretor"

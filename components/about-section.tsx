@@ -2,8 +2,8 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Building2, Calculator, MapPin, Star } from "lucide-react"
-import { INSTAGRAM_HANDLE, INSTAGRAM_URL, STORE_ADDRESS, STORE_NAME } from "@/lib/vivaz-data"
+import { ArrowRight, Building2, Calculator, Star } from "lucide-react"
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/vivaz-data"
 
 export function AboutSection() {
   return (
@@ -63,18 +63,10 @@ export function AboutSection() {
               financiamento.
             </p>
 
-            <p className="text-muted-foreground text-base sm:text-lg leading-relaxed mb-4">
+            <p className="text-muted-foreground text-base sm:text-lg leading-relaxed mb-8">
               Todo o processo de compra e documentação é conduzido diretamente com a Vivaz, com
               transparência e sem letras miúdas nas zonas Sul, Leste, Norte e Oeste de São Paulo.
             </p>
-
-            <div className="flex items-start gap-2.5 bg-background border border-border rounded-xl p-3.5 mb-8 text-xs sm:text-sm text-foreground/85">
-              <MapPin className="w-4 h-4 text-accent shrink-0 mt-0.5" />
-              <span>
-                <strong className="text-foreground">Atendimento presencial:</strong> {STORE_NAME} —{" "}
-                {STORE_ADDRESS}
-              </span>
-            </div>
 
             {/* PROOF CARDS */}
             <div className="grid sm:grid-cols-2 gap-4 mb-8">

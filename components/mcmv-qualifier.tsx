@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
+import Link from "next/link"
 import { AnimatePresence, motion } from "framer-motion"
 import {
   ArrowLeft,
@@ -988,7 +989,17 @@ export function McmvQualifier() {
 
                         <p className="flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground text-center">
                           <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                          100% gratuito e sem compromisso • Dados protegidos pela LGPD.
+                          <span>
+                            100% gratuito e sem compromisso • Dados protegidos conforme nossa{" "}
+                            <Link
+                              href="/privacidade"
+                              target="_blank"
+                              className="underline hover:text-foreground font-medium"
+                            >
+                              Política de Privacidade (LGPD)
+                            </Link>
+                            .
+                          </span>
                         </p>
                       </div>
                     </div>
