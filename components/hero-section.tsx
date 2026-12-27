@@ -190,7 +190,7 @@ export function HeroSection() {
               <div className="flex items-center justify-between gap-2 mb-3">
                 <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider font-bold text-accent">
                   <Sparkles className="w-3.5 h-3.5" />
-                  Teste Rápido • 1º Passo de 4
+                  Teste Rápido • 1º Passo de 2
                 </span>
                 <span className="text-[11px] font-extrabold bg-amber-400 text-primary px-2.5 py-1 rounded-full whitespace-nowrap">
                   Entrada R$ 500*
